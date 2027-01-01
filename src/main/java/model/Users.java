@@ -3,7 +3,7 @@ package model;
 public class Users {
 
 	private int id;
-	private String name; // Farid
+	private String name; // Iland (lastly store the value at this)
 	private String email;// tom@gmil.com
 	private String phone;//8111999
 	private String password;//11111
@@ -18,7 +18,7 @@ public class Users {
 	public String getName() {
 		return name;
 	}
-	public void setName(String name) {  //Farid
+	public void setName(String name) {  // 3. store the name 'Iland' by setName()
 		this.name = name;
 	}
 	public String getEmail() {

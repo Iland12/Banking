@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.security.SecureRandom;
 
 
-@WebServlet("/SignupServlet")
+@WebServlet("/registrationServlet")
 public class Registration extends HttpServlet {
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -22,7 +22,14 @@ public class Registration extends HttpServlet {
 		
 		
 		Users user = new Users();
-		user.setName(request.getParameter("name")); //Farid
+		user.setName(request.getParameter("name")); 
+		/* 2.
+		 * Hey 'request', can u give me the value 
+		 * entered in the input (frontend) whose name is 'name'
+		 * 
+		 * Then store the name by setName() and 
+		 * we can used it using getNamed() will return 'Iland'
+		*/
 		user.setEmail(request.getParameter("email"));
 		user.setPhone(request.getParameter("phone"));
 		user.setPassword(request.getParameter("password"));
@@ -34,7 +41,7 @@ public class Registration extends HttpServlet {
 			
 			if(dao.checkEmail(user.getEmail())) {  // true/false
 				
-				response.sendRedirect("index.jsp?error=EmailAlreadyExists");
+				response.sendRedirect("register.jsp?error=EmailAlreadyExists");
 				return;
 				
 			}
@@ -43,7 +50,7 @@ public class Registration extends HttpServlet {
 			
 			// Generate OTP
 			
-			String otp = String.format("%06d" ,
+			String otp = String.format("%06d" ,  //printf
 					new 
 					SecureRandom().nextInt(1000000)
 					
@@ -72,7 +79,7 @@ public class Registration extends HttpServlet {
 			
 			EmailUtil.sendOTP(user.getEmail(), otp);
 			
-			response.sendRedirect("veriy-otp.jsp");
+			response.sendRedirect("otpVerification.jsp");
 			
 			return;
 			
@@ -81,7 +88,7 @@ public class Registration extends HttpServlet {
 			e.printStackTrace();
 		}
 		
-		response.sendRedirect("index.jsp?error=failed");
+		response.sendRedirect("register.jsp?error=failed");
 		
 	}
 

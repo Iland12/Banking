@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+pageEncoding="UTF-8"%>
 <!doctype html>
 <html lang="en">
   <head>
@@ -59,7 +61,12 @@
               <div class="flex items-center space-x-10">
                 <a href="#" class="flex items-center gap-2 font-bold text-2xl">
                   <div class="flex items-center w-8 h-8">
-                    <img src="logo.svg" alt="logo" width="100%" height="100%" />
+                    <img
+                      src="/src/main/webapp/IMG/logo.svg"
+                      alt="logo"
+                      width="100%"
+                      height="100%"
+                    />
                   </div>
                   <h1 class="h-fit pr-10 border-r border-content-secondary/50">
                     Iland Bank
@@ -187,6 +194,7 @@
               <!-- Card Header -->
               <div>
                 <p class="w-15 h-1.5 mb-2 rounded-full bg-accent-primary"></p>
+
                 <h2 class="text-3xl font-bold">Create Your Account</h2>
                 <p class="text-content-secondary">
                   It's quick and easy. Get started with Iland Bank.
@@ -194,7 +202,11 @@
               </div>
 
               <!-- Form Input -->
-              <form action="register" method="post" class="mt-5 space-y-3">
+              <form
+                action="registrationServlet"
+                method="post"
+                class="mt-5 space-y-3"
+              >
                 <!-- Name -->
                 <div
                   class="relative inset-0 p-px rounded-lg border border-content-secondary/8 overflow-hidden"
@@ -214,8 +226,9 @@
                     <input
                       type="text"
                       id="name"
-                      name="passwoard"
+                      name="name"
                       placeholder="Full Name"
+                      required
                       class="outline-none w-full px-2"
                     />
                     <label for="name"><i class="fa-solid fa-user"></i></label>
@@ -243,6 +256,7 @@
                       id="email"
                       name="email"
                       placeholder="Email"
+                      required
                       class="outline-none w-full px-2"
                     />
                     <label for="email"
@@ -268,10 +282,11 @@
                     class="bg-[#212027] backdrop-blur-xl rounded-lg flex h-8 justify-between items-center px-2"
                   >
                     <input
-                      type="phone"
+                      type="tel"
                       id="phone"
-                      name="name"
+                      name="phone"
                       placeholder="Phone"
+                      required
                       class="outline-none w-full px-2"
                     />
                     <label for="phone"><i class="fa-solid fa-phone"></i></label>
@@ -294,10 +309,11 @@
                     class="bg-[#212027] backdrop-blur-xl rounded-lg flex h-8 justify-between items-center px-2"
                   >
                     <input
-                      type="text"
+                      type="password"
                       id="password"
                       name="password"
                       placeholder="Password"
+                      required
                       class="outline-none w-full px-2"
                     />
                     <label for="password"
@@ -313,10 +329,11 @@
                       type="checkbox"
                       id="check"
                       name="check"
+                      required
                       class="w-2.5 h-2.5 accent-accent-primary"
                     />
                   </div>
-                  <label for="check"
+                  <label for="check" class="text-sm"
                     >I agree to the
                     <span class="text-accent-primary"
                       >Terms and Conditions</span
@@ -327,17 +344,16 @@
                 </div>
 
                 <!-- Submit Button -->
-                <div
-                  class="h-8 flex justify-center items-center bg-accent-primary rounded-lg cursor-pointer"
+                <button
+                  type="submit"
+                  class="w-full h-8 flex justify-center items-center bg-accent-primary rounded-lg cursor-pointer"
                 >
-                  <a
-                    href="#"
-                    type="submit"
+                  <div
                     class="flex items-center gap-2 text-surface-primary font-bold"
                   >
                     Create Account <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
+                  </div>
+                </button>
 
                 <!-- or signup with -->
                 <div class="flex items-center gap-1">
@@ -377,9 +393,9 @@
                 </div>
 
                 <!-- Already have an account? -->
-                <div class="text-sm flex justify-center gap-2">
+                <div class="text-xs flex justify-center gap-2">
                   <p>Already have an account?</p>
-                  <a href="#" class="text-accent-primary font-semibold">
+                  <a href="login.jsp" class="text-accent-primary font-semibold">
                     Sign in <i class="fa-solid fa-arrow-right"></i>
                   </a>
                 </div>

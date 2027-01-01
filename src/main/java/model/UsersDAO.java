@@ -76,4 +76,52 @@ public class UsersDAO {
 	}
 	
 	
+	
+	
+	
+	
+	//====== User login ================
+
+		public int login(String email, String password) {
+
+		    try {
+
+		        Connection con = DatabaseConnection.con();
+
+		        String sql = "SELECT * FROM users WHERE user_email = ?";
+
+		        PreparedStatement ps = con.prepareStatement(sql);
+
+		        ps.setString(1, email);
+
+		        ResultSet rs = ps.executeQuery();
+
+		        if (rs.next()) {
+
+		            String hashPassword = rs.getString("user_password");
+
+		            if (BCrypt.checkpw(password, hashPassword)) {
+
+		                int userID = rs.getInt("user_id");
+
+		                con.close();
+		                
+//		                return true;
+
+		                return userID;
+		            }
+		        }
+
+		        con.close();
+
+		    } catch (Exception e) {
+
+		        e.printStackTrace();
+		    }
+
+		    return 0;
+//		    return false;
+		}
+	
+	
 }

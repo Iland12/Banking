@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+pageEncoding="UTF-8"%>
 <!doctype html>
 <html lang="en">
   <head>
@@ -24,7 +26,7 @@
     />
 
     <!-- Favicon -->
-    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="IMG/logo.svg" type="image/svg+xml" />
     <!-- Custome Design Tokens -->
     <style type="text/tailwindcss">
       @theme {
@@ -59,7 +61,12 @@
               <div class="flex items-center space-x-10">
                 <a href="#" class="flex items-center gap-2 font-bold text-2xl">
                   <div class="flex items-center w-8 h-8">
-                    <img src="logo.svg" alt="logo" width="100%" height="100%" />
+                    <img
+                      src="IMG/logo.svg"
+                      alt="logo"
+                      width="100%"
+                      height="100%"
+                    />
                   </div>
                   <h1 class="h-fit pr-10 border-r border-content-secondary/50">
                     Iland Bank
@@ -193,7 +200,7 @@
               </div>
 
               <!-- Form Input -->
-              <form action="register" method="post" class="mt-5 space-y-3">
+              <form action="loginServlet" method="post" class="mt-5 space-y-3">
                 <!-- Email -->
                 <div
                   class="relative inset-0 p-px rounded-lg border border-content-secondary/8 overflow-hidden"
@@ -211,7 +218,7 @@
                     class="bg-[#212027] backdrop-blur-xl rounded-lg flex h-8 justify-between items-center px-2"
                   >
                     <input
-                      type="text"
+                      type="email"
                       id="email"
                       name="email"
                       placeholder="Email"
@@ -240,7 +247,7 @@
                     class="bg-[#212027] backdrop-blur-xl rounded-lg flex h-8 justify-between items-center px-2"
                   >
                     <input
-                      type="text"
+                      type="password"
                       id="password"
                       name="password"
                       placeholder="Password"
@@ -267,17 +274,16 @@
                 </div>
 
                 <!-- Submit Button -->
-                <div
-                  class="h-8 flex justify-center items-center bg-accent-primary rounded-lg cursor-pointer"
+                <button
+                  type="submit"
+                  class="w-full h-8 flex justify-center items-center bg-accent-primary rounded-lg cursor-pointer"
                 >
-                  <a
-                    href="#"
-                    type="submit"
+                  <div
                     class="flex items-center gap-2 text-surface-primary font-bold"
                   >
                     Sign in <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
+                  </div>
+                </button>
 
                 <!-- or signup with -->
                 <div class="flex items-center gap-1">
@@ -319,7 +325,10 @@
                 <!-- Already have an account? -->
                 <div class="text-xs flex justify-center gap-2">
                   <p>Don't have an account?</p>
-                  <a href="#" class="text-accent-primary font-semibold">
+                  <a
+                    href="register.jsp"
+                    class="text-accent-primary font-semibold"
+                  >
                     Create an account <i class="fa-solid fa-arrow-right"></i>
                   </a>
                 </div>

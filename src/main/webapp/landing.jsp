@@ -84,12 +84,12 @@
           <div class="flex space-x-4">
             <a
               class="flex items-center border border-content-primary text-sm px-4 py-1 rounded-full"
-              href="#signin"
+              href="login.jsp"
               >Sign In</a
             >
             <a
               class="flex items-center gap-1 bg-accent-primary text-surface-primary text-xs font-bold border border-accent-primary px-4 py-1 rounded-full"
-              href="/index.jsp"
+              href="register.jsp"
               >Open Account <i class="fa-solid fa-arrow-right"></i
             ></a>
           </div>
@@ -131,7 +131,7 @@
             <div class="mt-8">
               <a
                 class="w-fit flex items-center gap-2 bg-accent-primary text-surface-primary font-bold border border-accent-primary px-4 py-2 rounded-full"
-                href="/index.jsp"
+                href="register.jsp"
                 >Open an Account <i class="fa-solid fa-arrow-right"></i
               ></a>
             </div>
@@ -265,7 +265,7 @@
               <div class="whitespace-nowrap">
                 <div class="flex items-center gap-2 font-bold text-3xl">
                   <div class="flex items-center w-20 h-20">
-                    <img src="logo.svg" alt="logo" width="100%" height="100%" />
+                    <img src="IMG/logo.svglogo.svg" alt="logo" width="100%" height="100%" />
                   </div>
                   <h1>Iland Bank</h1>
                 </div>

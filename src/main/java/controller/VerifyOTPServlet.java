@@ -8,7 +8,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
 
-@WebServlet("/VerifyOTPServlet")
+@WebServlet("/OTPServlet")
 public class VerifyOTPServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request,
@@ -19,12 +19,18 @@ public class VerifyOTPServlet extends HttpServlet {
 
         if (session == null || session.getAttribute("otp") == null) {
 
-            response.sendRedirect("index.jsp");
+            response.sendRedirect("register.jsp");
             return;
         }
 
-        String enteredOTP = request.getParameter("otp");
+        String[] userOTP = request.getParameterValues("otp");
+        if(userOTP== null || userOTP.length!= 6) {
+            response.sendRedirect("otpVerification.jsp?error=Enter complete OTP");
+            return;
+        }
 
+        String enteredOTP = String.join("", userOTP);
+        
         String actualOTP = (String) session.getAttribute("otp");
 
         long expiry = (long) session.getAttribute("expiry");
@@ -36,7 +42,7 @@ public class VerifyOTPServlet extends HttpServlet {
 
             session.invalidate();
 
-            response.sendRedirect("index.jsp?error=TooManyAttempts");
+            response.sendRedirect("otpVerification.jsp?error=TooManyAttempts");
             return;
         }
         
@@ -46,7 +52,7 @@ public class VerifyOTPServlet extends HttpServlet {
 
             session.invalidate();
 
-            response.sendRedirect("index.jsp?error=Expired");
+            response.sendRedirect("otpVerification.jsp?error=Expired");
             return;
         }
 
@@ -73,25 +79,25 @@ public class VerifyOTPServlet extends HttpServlet {
 
                     session.invalidate();
 
-                    response.sendRedirect("success.jsp");
+                    response.sendRedirect("login.jsp");
 
                 } else {
 
-                    response.sendRedirect("index.jsp?error=failed");
+                    response.sendRedirect("otpVerification.jsp?error=failed");
                 }
 
             } catch (Exception e) {
 
                 e.printStackTrace();
 
-                response.sendRedirect("index.jsp?error=failed");
+                response.sendRedirect("otpVerification.jsp?error=failed");
             }
 
         } else {
 
             session.setAttribute("attempts", attempts + 1);
 
-            response.sendRedirect("verify-otp.jsp?error=InvalidOTP");
+            response.sendRedirect("otpVerification.jsp?error=InvalidOTP");
         }
     }
 }
